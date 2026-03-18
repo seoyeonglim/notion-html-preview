@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <!-- REQ-121, REQ-141 | SC-OB-01 | TC-121 -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AICC SaaS — 회원가입 및 플랜 선택</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: { DEFAULT: '#4F46E5', light: '#EEF2FF', dark: '#3730A3' },
+            slate: { 50: '#F8FAFC', 100: '#F1F5F9', 600: '#475569', 900: '#0F172A' },
+          },
+          fontFamily: { sans: ['Pretendard', 'sans-serif'] },
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Pretendard', sans-serif; }
+    .plan-card { transition: all 0.2s; cursor: pointer; }
+    .plan-card:hover { border-color: #4F46E5; box-shadow: 0 4px 12px rgba(79,70,229,0.15); }
+    .plan-card.selected { border-color: #4F46E5; border-width: 2px; box-shadow: 0 4px 12px rgba(79,70,229,0.2); }
+    .form-section { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+    .form-section.open { max-height: 1000px; }
+    .error-msg { display: none; }
+    .field-error input { border-color: #EF4444; }
+    .field-error .error-msg { display: block; color: #EF4444; font-size: 12px; margin-top: 4px; }
+  </style>
+</head>
+<body class="bg-slate-50 min-h-screen">
+
+  <!-- 헤더 -->
+  <header class="bg-white border-b border-slate-200 py-4 px-6 flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
+        <span class="text-white font-bold text-sm">AI</span>
+      </div>
+      <span class="font-bold text-slate-900 text-lg">AICC SaaS</span>
+    </div>
+    <a href="SC-ADMIN-00-login.html" class="text-sm text-slate-600 hover:text-primary">이미 계정이 있으신가요? <span class="text-primary font-medium">로그인</span></a>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-12">
+
+    <!-- 헤드라인 -->
+    <div class="text-center mb-10">
+      <h1 class="text-3xl font-bold text-slate-900 mb-3">AI 상담을 지금 바로 시작하세요</h1>
+      <p class="text-slate-600">14일 무료 체험 · 신용카드 불필요 · 3 영업일 내 보이스봇 가동</p>
+    </div>
+
+    <!-- 플랜 카드 -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+
+      <!-- Starter -->
+      <div class="plan-card bg-white rounded-xl border border-slate-200 p-6" data-plan="starter" onclick="selectPlan(this, 'Starter', '490,000')">
+        <div class="mb-4">
+          <span class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Starter</span>
+          <div class="mt-1 flex items-end gap-1">
+            <span class="text-3xl font-bold text-slate-900">49만</span>
+            <span class="text-slate-500 mb-1">원/월</span>
+          </div>
+          <p class="text-sm text-slate-500 mt-1">SMB · 첫 도입</p>
+        </div>
+        <ul class="space-y-2 text-sm text-slate-700 mb-6">
+          <li class="flex items-center gap-2"><span class="text-emerald-500">✓</span> 보이스봇 500분/월 포함</li>
+          <li class="flex items-center gap-2"><span class="text-emerald-500">✓</span> 상담원 최대 10명</li>
+          <li class="flex items-center gap-2"><span class="text-emerald-500">✓</span> 지식기반 관리</li>
+          <li class="flex items-center gap-2 text-slate-400"><span>✗</span> Agent Assist 미포함</li>
+        </ul>
+        <button class="w-full py-2 rounded-lg border border-primary text-primary font-medium text-sm hover:bg-primary-light">이 플랜 선택</button>
+      </div>
+
+      <!-- Growth (추천) -->
+      <div class="plan-card bg-white rounded-xl border-2 border-primary p-6 relative selected" data-plan="growth" onclick="selectPlan(this, 'Growth', '1,490,000')">
+        <div class="absolute -top-3 left-1/2 -translate-x-1/2">
+          <span class="bg-primary text-white text-xs font-semibold px-3 py-1 rounded-full">추천</span>
+        </div>
+        <div class="mb-4">
+          <span class="text-xs font-semibold text-primary uppercase tracking-wide">Growth</span>
+          <div class="mt-1 flex items-end gap-1">
+            <span class="text-3xl font-bold text-slate-900">149만</span>
+            <span class="text-slate-500 mb-1">원/월</span>
+          </div>
+          <p class="text-sm text-slate-500 mt-1">Mid-market</p>
+        </div>
+        <ul class="space-y-2 text-sm text-slate-700 mb-6">
+          <li class="flex items-center gap-2"><span class="text-emerald-500">✓</span> 보이스봇 2,000분/월 포함</li>
+          <li class="flex items-center gap-2"><span class="text-emerald-500">✓</span> 상담원 최대 30명</li>
+          <li class="flex items-center gap-2"><span class="text-emerald-500">✓</span> Agent Assist 포함</li>
+          <li class="flex items-center gap-2"><span class="text-emerald-500">✓</span> 성과 리포트</li>
+        </ul>
+        <button class="w-full py-2 rounded-lg bg-primary text-white font-medium text-sm hover:bg-primary-dark">이 플랜 선택</button>
+      </div>
+
+      <!-- Scale -->
+      <div class="plan-card bg-white rounded-xl border border-slate-200 p-6" data-plan="scale" onclick="selectPlan(this, 'Scale', '2,990,000')">
+        <div class="mb-4">
+          <span class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Scale</span>
+          <div class="mt-1 flex items-end gap-1">
+            <span class="text-3xl font-bold text-slate-900">299만</span>
+            <span class="text-slate-500 mb-1">원/월</span>
+          </div>
+          <p class="text-sm text-slate-500 mt-1">Mid-market 확장</p>
+        </div>
+        <ul class="space-y-2 text-sm text-slate-700 mb-6">
+          <li class="flex items-center gap-2"><span class="text-emerald-500">✓</span> 보이스봇 5,000분/월 포함</li>
+          <li class="flex items-center gap-2"><span class="text-emerald-500">✓</span> 상담원 최대 100명</li>
+          <li class="flex items-center gap-2"><span class="text-emerald-500">✓</span> Agent Assist + 코칭 리포트</li>
+          <li class="flex items-center gap-2"><span class="text-emerald-500">✓</span> 전담 기술 지원</li>
+        </ul>
+        <button class="w-full py-2 rounded-lg border border-primary text-primary font-medium text-sm hover:bg-primary-light">이 플랜 선택</button>
+      </div>
+    </div>
+
+    <!-- 14일 무료 체험 배너 -->
+    <div class="text-center mb-6">
+      <button onclick="selectTrial()" class="text-sm text-slate-600 border border-dashed border-slate-300 rounded-lg px-4 py-2 hover:border-primary hover:text-primary transition-colors">
+        💳 신용카드 없이 <span class="font-semibold text-primary">14일 무료 체험</span> 먼저 시작하기
+      </button>
+    </div>
+
+    <!-- 회원가입 폼 -->
+    <div id="formSection" class="form-section open">
+      <div class="bg-white rounded-xl border border-slate-200 p-8 max-w-xl mx-auto">
+        <div id="planBadge" class="flex items-center gap-2 mb-6 p-3 bg-primary-light rounded-lg">
+          <span class="text-primary text-sm">선택한 플랜:</span>
+          <span id="selectedPlanName" class="text-primary font-semibold text-sm">Growth — 149만원/월</span>
+          <button onclick="changePlan()" class="ml-auto text-xs text-primary underline">변경</button>
+        </div>
+
+        <h2 class="text-lg font-semibold text-slate-900 mb-6">계정 정보 입력</h2>
+
+        <form onsubmit="handleSignup(event)" novalidate>
+          <div class="space-y-4">
+
+            <div class="grid grid-cols-2 gap-4">
+              <div id="field-name">
+                <label class="block text-sm font-medium text-slate-700 mb-1">담당자 이름 <span class="text-red-500">*</span></label>
+                <input id="input-name" type="text" placeholder="김지수" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" />
+                <p class="error-msg">2자 이상 입력해 주세요</p>
+              </div>
+              <div id="field-company">
+                <label class="block text-sm font-medium text-slate-700 mb-1">회사명 <span class="text-red-500">*</span></label>
+                <input id="input-company" type="text" placeholder="(주)이커머스코리아" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" />
+                <p class="error-msg">회사명을 입력해 주세요</p>
+              </div>
+            </div>
+
+            <div id="field-email">
+              <label class="block text-sm font-medium text-slate-700 mb-1">이메일 <span class="text-red-500">*</span></label>
+              <input id="input-email" type="email" placeholder="kim@company.com" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" />
+              <p class="error-msg">올바른 이메일 주소를 입력해 주세요</p>
+            </div>
+
+            <div id="field-phone">
+              <label class="block text-sm font-medium text-slate-700 mb-1">연락처 <span class="text-red-500">*</span></label>
+              <input id="input-phone" type="tel" placeholder="010-1234-5678" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" />
+              <p class="error-msg">올바른 연락처 형식을 입력해 주세요</p>
+            </div>
+
+            <div id="field-password">
+              <label class="block text-sm font-medium text-slate-700 mb-1">비밀번호 <span class="text-red-500">*</span></label>
+              <input id="input-password" type="password" placeholder="8자 이상, 영문·숫자·특수문자 포함" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" />
+              <p class="error-msg">비밀번호 조건을 확인해 주세요 (8자 이상, 영문·숫자·특수문자 포함)</p>
+            </div>
+
+            <div id="field-confirm">
+              <label class="block text-sm font-medium text-slate-700 mb-1">비밀번호 확인 <span class="text-red-500">*</span></label>
+              <input id="input-confirm" type="password" placeholder="비밀번호를 다시 입력해 주세요" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" />
+              <p class="error-msg">비밀번호가 일치하지 않습니다</p>
+            </div>
+
+            <div id="field-industry">
+              <label class="block text-sm font-medium text-slate-700 mb-1">업종 <span class="text-red-500">*</span></label>
+              <select id="input-industry" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary bg-white">
+                <option value="">업종을 선택해 주세요</option>
+                <option>금융</option>
+                <option>보험</option>
+                <option>이커머스</option>
+                <option>전자 A/S</option>
+                <option>기타</option>
+              </select>
+              <p class="error-msg">업종을 선택해 주세요</p>
+            </div>
+
+            <div id="field-terms" class="flex items-start gap-3">
+              <input id="input-terms" type="checkbox" class="mt-0.5 w-4 h-4 accent-primary cursor-pointer" />
+              <label for="input-terms" class="text-sm text-slate-600 cursor-pointer">
+                <a href="#" class="text-primary underline">이용약관</a> 및 <a href="#" class="text-primary underline">개인정보처리방침</a>에 동의합니다 <span class="text-red-500">*</span>
+              </label>
+            </div>
+            <div id="terms-error" style="display:none" class="text-red-500 text-xs -mt-2">이용약관에 동의해 주세요</div>
+
+          </div>
+
+          <!-- 오류 배너 (서버 오류 시) -->
+          <div id="serverError" class="hidden mt-4 p-3 bg-red-50 border border-red-200 rounded-lg text-sm text-red-700">
+            일시적인 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.
+          </div>
+
+          <!-- 이메일 중복 오류 -->
+          <div id="duplicateError" class="hidden mt-4 p-3 bg-amber-50 border border-amber-200 rounded-lg text-sm text-amber-800">
+            이미 가입된 이메일입니다.
+            <a href="SC-ADMIN-00-login.html" class="text-primary font-medium underline ml-1">로그인하기</a>
+          </div>
+
+          <button type="submit" id="submitBtn" class="w-full mt-6 py-3 bg-primary text-white font-semibold rounded-lg hover:bg-primary-dark transition-colors">
+            무료 체험 시작하기
+          </button>
+
+          <p class="text-center text-xs text-slate-400 mt-3">가입 후 이메일 인증이 필요합니다</p>
+        </form>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- 테스트용 상태 토글 패널 -->
+  <div class="fixed bottom-4 right-4 bg-white border border-slate-200 rounded-xl shadow-lg p-4 text-xs w-56">
+    <p class="font-semibold text-slate-700 mb-2">🧪 테스트 상태 전환</p>
+    <div class="space-y-1.5">
+      <button onclick="showError('field-email','error-msg')" class="block w-full text-left px-2 py-1 rounded hover:bg-slate-100 text-slate-600">이메일 오류 표시</button>
+      <button onclick="document.getElementById('duplicateError').classList.remove('hidden')" class="block w-full text-left px-2 py-1 rounded hover:bg-slate-100 text-slate-600">이메일 중복 안내</button>
+      <button onclick="document.getElementById('serverError').classList.remove('hidden')" class="block w-full text-left px-2 py-1 rounded hover:bg-slate-100 text-slate-600">서버 오류 안내</button>
+      <button onclick="location.href='SC-OB-02-onboarding.html'" class="block w-full text-left px-2 py-1 rounded hover:bg-slate-100 text-primary font-medium">→ SC-OB-02 이동</button>
+    </div>
+  </div>
+
+  <script>
+    let selectedPlan = { name: 'Growth', price: '1,490,000' };
+
+    function selectPlan(el, name, price) {
+      document.querySelectorAll('.plan-card').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+      selectedPlan = { name, price };
+      document.getElementById('selectedPlanName').textContent = `${name} — ${price}원/월`;
+      document.getElementById('formSection').classList.add('open');
+      document.getElementById('submitBtn').textContent = `${name} 플랜으로 시작하기`;
+      document.getElementById('formSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function selectTrial() {
+      document.getElementById('selectedPlanName').textContent = 'Growth — 14일 무료 체험';
+      document.getElementById('submitBtn').textContent = '14일 무료 체험 시작하기';
+      document.getElementById('formSection').classList.add('open');
+      document.getElementById('formSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function changePlan() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showError(fieldId, errorClass) {
+      const field = document.getElementById(fieldId);
+      field.classList.add('field-error');
+    }
+
+    function clearError(fieldId) {
+      const field = document.getElementById(fieldId);
+      field.classList.remove('field-error');
+    }
+
+    function handleSignup(e) {
+      e.preventDefault();
+      let valid = true;
+
+      const name = document.getElementById('input-name').value.trim();
+      const company = document.getElementById('input-company').value.trim();
+      const email = document.getElementById('input-email').value.trim();
+      const phone = document.getElementById('input-phone').value.trim();
+      const password = document.getElementById('input-password').value;
+      const confirm = document.getElementById('input-confirm').value;
+      const industry = document.getElementById('input-industry').value;
+      const terms = document.getElementById('input-terms').checked;
+
+      if (name.length < 2) { showError('field-name'); valid = false; } else clearError('field-name');
+      if (company.length < 2) { showError('field-company'); valid = false; } else clearError('field-company');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showError('field-email'); valid = false; } else clearError('field-email');
+      if (!/^010-\d{4}-\d{4}$/.test(phone)) { showError('field-phone'); valid = false; } else clearError('field-phone');
+      if (password.length < 8 || !/[!@#$%^&*]/.test(password)) { showError('field-password'); valid = false; } else clearError('field-password');
+      if (password !== confirm) { showError('field-confirm'); valid = false; } else clearError('field-confirm');
+      if (!industry) { showError('field-industry'); valid = false; } else clearError('field-industry');
+      if (!terms) { document.getElementById('terms-error').style.display = 'block'; valid = false; }
+      else { document.getElementById('terms-error').style.display = 'none'; }
+
+      if (valid) {
+        const btn = document.getElementById('submitBtn');
+        btn.textContent = '처리 중...';
+        btn.disabled = true;
+        btn.classList.add('opacity-60');
+        // 실제 API 호출 대신 시뮬레이션
+        setTimeout(() => location.href = 'SC-OB-02-onboarding.html', 1500);
+      }
+    }
+
+    // 입력 시 오류 초기화
+    ['name','company','email','phone','password','confirm','industry'].forEach(id => {
+      const el = document.getElementById('input-' + id);
+      if (el) el.addEventListener('input', () => clearError('field-' + id));
+    });
+  </script>
+</body>
+</html>

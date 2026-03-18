@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <!-- REQ-031~037 | SC-AA-02 | TC-031, TC-033, TC-034, EC-031 -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AICC SaaS — Agent Assist · 통화 중</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700&family=Noto+Sans+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { theme: { extend: { colors: { primary: { DEFAULT:'#4F46E5', light:'#EEF2FF', dark:'#3730A3' } }, fontFamily: { sans: ['Pretendard','sans-serif'], mono: ['Noto Sans Mono','monospace'] } } } }</script>
+  <style>
+    body { font-family: 'Pretendard', sans-serif; }
+    .transcript-text { font-family: 'Noto Sans Mono', monospace; }
+    .card-enter { animation: slideIn 0.2s ease; }
+    @keyframes slideIn { from { opacity:0; transform:translateY(-8px); } to { opacity:1; transform:translateY(0); } }
+    .emotion-badge { transition: all 0.3s; }
+    #timerDisplay { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-slate-100 h-screen overflow-hidden flex flex-col">
+
+  <!-- 상단 고정 바 -->
+  <header class="bg-slate-900 text-white px-5 py-2.5 flex items-center justify-between flex-shrink-0">
+    <div class="flex items-center gap-4">
+      <div class="flex items-center gap-2">
+        <div class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></div>
+        <span class="text-sm font-medium">통화 중</span>
+      </div>
+      <span id="timerDisplay" class="text-lg font-bold text-emerald-400">00:00</span>
+      <span class="text-slate-400 text-sm">박상담 상담원</span>
+    </div>
+    <div class="flex items-center gap-3">
+      <!-- 감정 상태 (상단 요약) -->
+      <div id="emotionBadgeTop" class="emotion-badge flex items-center gap-1.5 bg-slate-700 rounded-full px-3 py-1">
+        <span id="emotionIcon" class="text-base">😐</span>
+        <span id="emotionText" class="text-sm font-medium text-white">중립</span>
+      </div>
+      <button onclick="endCall()" class="flex items-center gap-1.5 px-3 py-1.5 bg-red-500 hover:bg-red-600 text-white text-sm font-medium rounded-lg">
+        📵 통화 종료
+      </button>
+    </div>
+  </header>
+
+  <!-- 경고 바 (STT 연결 실패 시) -->
+  <div id="sttWarning" class="hidden bg-amber-500 text-white text-sm px-5 py-2 flex items-center gap-2 flex-shrink-0">
+    <span>⚠️</span>
+    <span>음성 인식 연결 중입니다. 수동 검색을 이용해 주세요.</span>
+    <button onclick="this.parentElement.classList.add('hidden')" class="ml-auto text-white/70 hover:text-white">×</button>
+  </div>
+
+  <!-- 메인 4패널 레이아웃 -->
+  <div class="flex flex-1 overflow-hidden gap-3 p-3">
+
+    <!-- 좌측 60% -->
+    <div class="flex flex-col gap-3 w-3/5 overflow-hidden">
+
+      <!-- 패널 A: 고객 정보 -->
+      <div class="bg-white rounded-xl border border-slate-200 p-4 flex-shrink-0">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-sm font-semibold text-slate-700">고객 정보</h3>
+          <span class="text-xs bg-amber-50 text-amber-700 border border-amber-200 rounded-full px-2 py-0.5">에스컬레이션 전환</span>
+        </div>
+        <div class="flex items-start gap-4">
+          <div class="flex-1 space-y-1.5">
+            <div class="flex gap-2 text-sm">
+              <span class="text-slate-400 w-20 flex-shrink-0">전화번호</span>
+              <span class="font-medium text-slate-800">010-****-5678</span>
+            </div>
+            <div class="flex gap-2 text-sm">
+              <span class="text-slate-400 w-20 flex-shrink-0">최근 문의</span>
+              <span class="text-slate-700">3/10 배송 조회 (자동처리)</span>
+            </div>
+            <div class="flex gap-2 text-sm">
+              <span class="text-slate-400 w-20 flex-shrink-0">누적 상담</span>
+              <span class="text-slate-700">7회</span>
+            </div>
+          </div>
+          <!-- 보이스봇 인계 요약 -->
+          <div class="flex-1 p-3 bg-primary-light rounded-lg border border-primary/20">
+            <p class="text-xs font-semibold text-primary mb-1.5">보이스봇 인계 요약</p>
+            <p class="text-xs text-slate-700 leading-relaxed">고객이 "환불 신청 방법을 모르겠다"고 문의. 보이스봇이 3회 응답했으나 "직접 상담 원한다"며 에스컬레이션 요청.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 패널 C: 실시간 전사 -->
+      <div class="bg-white rounded-xl border border-slate-200 p-4 flex-1 flex flex-col overflow-hidden">
+        <div class="flex items-center justify-between mb-3 flex-shrink-0">
+          <h3 class="text-sm font-semibold text-slate-700">실시간 음성 전사</h3>
+          <div class="flex items-center gap-2">
+            <div class="w-2 h-2 rounded-full bg-red-400 animate-pulse"></div>
+            <span class="text-xs text-slate-400">녹음 중</span>
+          </div>
+        </div>
+
+        <!-- 직접 검색창 -->
+        <div class="relative mb-3 flex-shrink-0">
+          <input id="searchInput" type="text" placeholder="키워드 직접 검색..." onkeyup="manualSearch(this.value)" class="w-full pl-8 pr-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary bg-slate-50" />
+          <span class="absolute left-2.5 top-2.5 text-slate-400 text-sm">🔍</span>
+        </div>
+
+        <!-- 전사 텍스트 영역 -->
+        <div id="transcriptArea" class="flex-1 overflow-y-auto space-y-2 transcript-text text-sm">
+          <div class="flex gap-2">
+            <span class="text-xs text-slate-400 w-10 flex-shrink-0 pt-0.5">14:32</span>
+            <div>
+              <span class="text-xs font-semibold text-primary mr-1.5">[보이스봇]</span>
+              <span class="text-slate-600">안녕하세요, 이커머스코리아 고객센터입니다. 무엇을 도와드릴까요?</span>
+            </div>
+          </div>
+          <div class="flex gap-2">
+            <span class="text-xs text-slate-400 w-10 flex-shrink-0 pt-0.5">14:32</span>
+            <div>
+              <span class="text-xs font-semibold text-amber-600 mr-1.5">[고객]</span>
+              <span class="text-slate-700"><mark class="bg-yellow-100 rounded px-0.5">환불</mark> 신청 방법을 모르겠어요. 어디서 하는 건가요?</span>
+            </div>
+          </div>
+          <div class="flex gap-2">
+            <span class="text-xs text-slate-400 w-10 flex-shrink-0 pt-0.5">14:33</span>
+            <div>
+              <span class="text-xs font-semibold text-primary mr-1.5">[보이스봇]</span>
+              <span class="text-slate-600">환불 신청은 마이페이지 > 주문내역에서 가능합니다. 추가로 도움이 필요하신가요?</span>
+            </div>
+          </div>
+          <div class="flex gap-2">
+            <span class="text-xs text-slate-400 w-10 flex-shrink-0 pt-0.5">14:33</span>
+            <div>
+              <span class="text-xs font-semibold text-amber-600 mr-1.5">[고객]</span>
+              <span class="text-slate-700">거기서 했는데 <mark class="bg-yellow-100 rounded px-0.5">버튼이 안 눌러져요</mark>. 직접 상담원이랑 얘기하고 싶어요.</span>
+            </div>
+          </div>
+          <div class="flex gap-2">
+            <span class="text-xs text-slate-400 w-10 flex-shrink-0 pt-0.5">14:34</span>
+            <div>
+              <span class="text-xs font-semibold text-emerald-600 mr-1.5">[상담원]</span>
+              <span class="text-slate-700">네, 안녕하세요. 어떤 주문 건에서 환불 버튼이 눌러지지 않으셨나요?</span>
+            </div>
+          </div>
+          <!-- 스트리밍 중인 텍스트 -->
+          <div id="streamingLine" class="flex gap-2">
+            <span class="text-xs text-slate-400 w-10 flex-shrink-0 pt-0.5">14:34</span>
+            <div>
+              <span class="text-xs font-semibold text-amber-600 mr-1.5">[고객]</span>
+              <span id="streamingText" class="text-slate-700"></span>
+              <span class="inline-block w-0.5 h-4 bg-slate-400 animate-pulse ml-0.5 align-middle"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 우측 40% -->
+    <div class="flex flex-col gap-3 w-2/5 overflow-hidden">
+
+      <!-- 패널 B: 감정 분석 + 실시간 요약 -->
+      <div class="bg-white rounded-xl border border-slate-200 p-4 flex-shrink-0">
+        <div class="grid grid-cols-2 gap-4">
+          <!-- 감정 분석 -->
+          <div>
+            <h3 class="text-sm font-semibold text-slate-700 mb-2">고객 감정</h3>
+            <div id="emotionDisplay" class="emotion-badge flex items-center gap-2 p-2 bg-slate-50 rounded-lg">
+              <span id="emotionBig" class="text-2xl">😐</span>
+              <div>
+                <p id="emotionLabel" class="text-sm font-semibold text-slate-700">중립</p>
+                <p class="text-xs text-slate-400">10초마다 갱신</p>
+              </div>
+            </div>
+          </div>
+          <!-- 실시간 요약 -->
+          <div>
+            <h3 class="text-sm font-semibold text-slate-700 mb-2">실시간 요약</h3>
+            <div id="summaryBox" class="p-2 bg-slate-50 rounded-lg">
+              <p id="summaryText" class="text-xs text-slate-700 leading-relaxed">고객이 환불 신청 중 버튼 오류 발생. 직접 상담 요청으로 에스컬레이션됨.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 패널 D: 추천 정보 카드 -->
+      <div class="bg-white rounded-xl border border-slate-200 p-4 flex-1 flex flex-col overflow-hidden">
+        <div class="flex items-center justify-between mb-3 flex-shrink-0">
+          <h3 class="text-sm font-semibold text-slate-700">추천 정보</h3>
+          <span id="searchTag" class="text-xs bg-primary-light text-primary rounded-full px-2 py-0.5">환불 신청</span>
+        </div>
+
+        <div id="recommendCards" class="space-y-2 overflow-y-auto flex-1">
+
+          <!-- 카드 1 -->
+          <div class="card-enter border border-primary/30 rounded-lg p-3 bg-white" style="border-left: 3px solid #4F46E5;">
+            <div class="flex items-start justify-between gap-2">
+              <p class="text-xs font-semibold text-slate-800">환불 버튼 비활성화 오류 처리</p>
+              <button onclick="copyCard(this,'환불 버튼 비활성화는 주문 상태가 배송 완료 기준 7일 초과 시 발생합니다. 고객센터 직접 접수로 처리 가능합니다.')" class="text-xs text-slate-400 hover:text-primary flex-shrink-0 px-1.5 py-0.5 border border-slate-200 rounded">복사</button>
+            </div>
+            <p id="card1text" class="text-xs text-slate-600 mt-1.5 leading-relaxed">환불 버튼 비활성화는 주문 상태가 <strong>배송 완료 기준 7일 초과</strong> 시 발생합니다. 고객센터 직접 접수로 처리 가능합니다.</p>
+            <button onclick="toggleCard('card1full')" class="text-xs text-primary mt-1.5 hover:underline">전체 보기 ▾</button>
+            <div id="card1full" class="hidden mt-2 pt-2 border-t border-slate-100 text-xs text-slate-500 leading-relaxed">
+              처리 절차: ① 주문번호 확인 → ② 배송 완료일 확인 → ③ 환불 접수 시스템에 수동 입력 (CS 어드민 메뉴 > 반품·환불 > 수동 접수). 처리 완료 후 고객에게 3~5영업일 내 환불 예정 안내.
+            </div>
+          </div>
+
+          <!-- 카드 2 -->
+          <div class="card-enter border border-slate-200 rounded-lg p-3 bg-white" style="border-left: 3px solid #4F46E5;">
+            <div class="flex items-start justify-between gap-2">
+              <p class="text-xs font-semibold text-slate-800">환불 처리 기준 및 소요 기간</p>
+              <button onclick="copyCard(this,'카드 결제 환불: 3~5영업일 / 계좌이체: 1~2영업일 / 간편결제: 결제사별 상이')" class="text-xs text-slate-400 hover:text-primary flex-shrink-0 px-1.5 py-0.5 border border-slate-200 rounded">복사</button>
+            </div>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">카드 결제 환불: <strong>3~5영업일</strong> / 계좌이체: <strong>1~2영업일</strong> / 간편결제: 결제사별 상이</p>
+          </div>
+
+          <!-- 카드 3 -->
+          <div class="card-enter border border-slate-200 rounded-lg p-3 bg-white" style="border-left: 3px solid #4F46E5;">
+            <div class="flex items-start justify-between gap-2">
+              <p class="text-xs font-semibold text-slate-800">부분 환불 처리 방법</p>
+              <button onclick="copyCard(this,'부분 환불은 주문 내 개별 상품 단위로 가능합니다. 묶음 배송 건은 전체 반품 후 재주문이 원칙입니다.')" class="text-xs text-slate-400 hover:text-primary flex-shrink-0 px-1.5 py-0.5 border border-slate-200 rounded">복사</button>
+            </div>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">부분 환불은 주문 내 <strong>개별 상품 단위</strong>로 가능합니다. 묶음 배송 건은 전체 반품 후 재주문이 원칙입니다.</p>
+          </div>
+
+          <!-- 검색 결과 없음 (hidden) -->
+          <div id="noResult" class="hidden text-center py-6 text-slate-400">
+            <p class="text-2xl mb-2">🔍</p>
+            <p class="text-xs">관련 정보를 찾지 못했습니다.</p>
+            <p class="text-xs mt-1">직접 검색창에 키워드를 입력해 주세요.</p>
+          </div>
+        </div>
+
+        <!-- 복사 완료 토스트 -->
+        <div id="copyToast" class="hidden absolute bottom-20 right-6 bg-slate-800 text-white text-xs px-4 py-2 rounded-lg">✅ 복사되었습니다</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 통화 종료 확인 모달 -->
+  <div id="endCallModal" class="hidden fixed inset-0 bg-black/40 flex items-center justify-center z-50">
+    <div class="bg-white rounded-2xl p-6 w-80 shadow-xl">
+      <h3 class="text-lg font-semibold text-slate-900 mb-2">통화를 종료하시겠어요?</h3>
+      <p class="text-sm text-slate-500 mb-6">종료 후 상담 내용 정리 화면(ACW)으로 이동합니다.</p>
+      <div class="flex gap-3">
+        <button onclick="document.getElementById('endCallModal').classList.add('hidden')" class="flex-1 py-2.5 border border-slate-300 text-slate-600 font-medium rounded-lg hover:bg-slate-50">계속 통화</button>
+        <button onclick="location.href='SC-AA-03-acw.html'" class="flex-1 py-2.5 bg-red-500 text-white font-medium rounded-lg hover:bg-red-600">통화 종료</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 테스트 패널 -->
+  <div class="fixed bottom-4 left-4 bg-white border border-slate-200 rounded-xl shadow-lg p-3 text-xs w-52 z-40">
+    <p class="font-semibold text-slate-700 mb-2">🧪 상태 전환</p>
+    <button onclick="triggerEmotion('화남','😡','red')" class="block w-full text-left px-2 py-1 rounded hover:bg-red-50 text-red-600 mb-0.5">감정: 화남 상태</button>
+    <button onclick="triggerEmotion('만족','😊','emerald')" class="block w-full text-left px-2 py-1 rounded hover:bg-emerald-50 text-emerald-600 mb-0.5">감정: 만족 상태</button>
+    <button onclick="document.getElementById('sttWarning').classList.remove('hidden')" class="block w-full text-left px-2 py-1 rounded hover:bg-slate-100 text-slate-600 mb-0.5">STT 연결 실패</button>
+    <button onclick="showNoResult()" class="block w-full text-left px-2 py-1 rounded hover:bg-slate-100 text-slate-600 mb-0.5">추천 결과 없음</button>
+    <a href="SC-AA-03-acw.html" class="block px-2 py-1 text-primary font-medium">→ ACW 화면</a>
+  </div>
+
+  <script>
+    // 타이머
+    let seconds = 0;
+    setInterval(() => {
+      seconds++;
+      const m = String(Math.floor(seconds/60)).padStart(2,'0');
+      const s = String(seconds%60).padStart(2,'0');
+      document.getElementById('timerDisplay').textContent = m + ':' + s;
+    }, 1000);
+
+    // STT 스트리밍 시뮬레이션
+    const streamPhrase = '3월 10일 주문한 건인데요, 반품 신청 버튼이 계속 회색으로...';
+    let si = 0;
+    const streamInterval = setInterval(() => {
+      if (si < streamPhrase.length) {
+        document.getElementById('streamingText').textContent += streamPhrase[si++];
+        const ta = document.getElementById('transcriptArea');
+        ta.scrollTop = ta.scrollHeight;
+      } else clearInterval(streamInterval);
+    }, 60);
+
+    // 감정 변경
+    function triggerEmotion(label, icon, color) {
+      const colorMap = { red: 'bg-red-50 border-red-200', emerald: 'bg-emerald-50 border-emerald-200', default: 'bg-slate-50' };
+      document.getElementById('emotionBig').textContent = icon;
+      document.getElementById('emotionLabel').textContent = label;
+      document.getElementById('emotionIcon').textContent = icon;
+      document.getElementById('emotionText').textContent = label;
+      const disp = document.getElementById('emotionDisplay');
+      disp.className = 'emotion-badge flex items-center gap-2 p-2 rounded-lg ' + (colorMap[color] || colorMap.default);
+    }
+
+    // 카드 복사
+    function copyCard(btn, text) {
+      navigator.clipboard.writeText(text).catch(()=>{});
+      const toast = document.getElementById('copyToast');
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 1500);
+    }
+
+    // 카드 토글
+    function toggleCard(id) {
+      document.getElementById(id).classList.toggle('hidden');
+    }
+
+    // 수동 검색
+    function manualSearch(v) {
+      document.getElementById('searchTag').textContent = v || '환불 신청';
+    }
+
+    // 결과 없음 표시
+    function showNoResult() {
+      document.getElementById('recommendCards').querySelectorAll('.card-enter').forEach(c => c.classList.add('hidden'));
+      document.getElementById('noResult').classList.remove('hidden');
+    }
+
+    // 통화 종료
+    function endCall() {
+      document.getElementById('endCallModal').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>

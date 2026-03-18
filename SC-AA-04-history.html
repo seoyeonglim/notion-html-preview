@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <!-- REQ-051~060 | SC-AA-04 | TC-051 -->
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AICC SaaS — Agent Assist · 상담 이력</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{colors:{primary:{DEFAULT:'#4F46E5',light:'#EEF2FF',dark:'#3730A3'}},fontFamily:{sans:['Pretendard','sans-serif']}}}}</script>
+  <style>body{font-family:'Pretendard',sans-serif;} .card-hover{transition:box-shadow 0.15s;} .card-hover:hover{box-shadow:0 4px 20px rgba(79,70,229,0.12);}</style>
+</head>
+<body class="bg-slate-100 min-h-screen flex flex-col">
+  <header class="bg-white border-b border-slate-200 px-6 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center"><span class="text-white font-bold text-sm">AI</span></div>
+      <div>
+        <p class="font-semibold text-slate-800 text-sm">박상담 상담원</p>
+        <div class="flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span class="text-xs text-emerald-600 font-medium">대기 중</span>
+        </div>
+      </div>
+    </div>
+    <div class="flex items-center gap-4">
+      <a href="SC-AA-01-standby.html" class="text-sm text-primary hover:underline flex items-center gap-1">← 대기 화면</a>
+      <a href="SC-AA-00-login.html" class="text-sm text-slate-400 hover:text-slate-600">로그아웃</a>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 py-6 w-full flex-1">
+    <!-- 헤더 + 검색 -->
+    <div class="flex items-center justify-between mb-4">
+      <h1 class="text-xl font-bold text-slate-900">상담 이력</h1>
+      <div class="flex items-center gap-2 text-xs text-slate-500">
+        <span>오늘 처리: <strong class="text-slate-800">23건</strong></span>
+        <span>·</span>
+        <span>이번 달: <strong class="text-slate-800">312건</strong></span>
+      </div>
+    </div>
+
+    <!-- 필터 바 -->
+    <div class="flex gap-3 mb-5">
+      <input type="text" placeholder="전화번호 또는 내용 검색..." class="flex-1 px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary" />
+      <input type="date" value="2025-03-17" class="px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white focus:outline-none" />
+      <select class="px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary">
+        <option>전체 결과</option><option>완료</option><option>재상담 필요</option><option>에스컬레이션</option>
+      </select>
+    </div>
+
+    <!-- 이력 카드 목록 -->
+    <div class="space-y-3">
+      <!-- 이력 1 -->
+      <div onclick="openDetail(0)" class="bg-white rounded-xl border border-slate-200 p-5 cursor-pointer card-hover">
+        <div class="flex items-start justify-between">
+          <div class="flex-1">
+            <div class="flex items-center gap-3 mb-2">
+              <span class="text-sm font-semibold text-slate-800">010-****-5678</span>
+              <span class="bg-amber-50 text-amber-700 text-xs rounded-full px-2 py-0.5">에스컬레이션</span>
+              <span class="bg-emerald-50 text-emerald-700 text-xs rounded-full px-2 py-0.5">완료</span>
+            </div>
+            <p class="text-sm text-slate-600 mb-2">환불 버튼 오류 → 수동 접수 처리 완료. 앱 버그 기술팀 전달.</p>
+            <div class="flex items-center gap-4 text-xs text-slate-400">
+              <span>📅 2025-03-17 14:32</span>
+              <span>⏱ 3:47</span>
+              <span>🤖 AA 추천 활용: 3건</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 ml-4">
+            <div class="text-right">
+              <div class="flex items-center gap-1 justify-end mb-1">
+                <span class="text-xs text-red-500">😠</span>
+                <div class="w-16 bg-red-100 rounded-full h-1.5"><div class="bg-red-400 h-1.5 rounded-full" style="width:70%"></div></div>
+              </div>
+              <span class="text-xs text-slate-400">부정 감정</span>
+            </div>
+          </div>
+        </div>
+        <div class="flex gap-2 mt-3 flex-wrap">
+          <span class="bg-primary-light text-primary text-xs rounded-full px-2.5 py-0.5">환불</span>
+          <span class="bg-primary-light text-primary text-xs rounded-full px-2.5 py-0.5">앱 오류</span>
+          <span class="bg-slate-100 text-slate-600 text-xs rounded-full px-2.5 py-0.5">수동접수</span>
+        </div>
+      </div>
+
+      <!-- 이력 2 -->
+      <div onclick="openDetail(1)" class="bg-white rounded-xl border border-slate-200 p-5 cursor-pointer card-hover">
+        <div class="flex items-start justify-between">
+          <div class="flex-1">
+            <div class="flex items-center gap-3 mb-2">
+              <span class="text-sm font-semibold text-slate-800">010-****-2345</span>
+              <span class="bg-primary-light text-primary text-xs rounded-full px-2 py-0.5">보이스봇 에스컬레이션</span>
+              <span class="bg-amber-50 text-amber-700 text-xs rounded-full px-2 py-0.5">재상담 필요</span>
+            </div>
+            <p class="text-sm text-slate-600 mb-2">배송지 변경 요청 — 이미 출고된 건으로 변경 불가. 고객 재안내 예정.</p>
+            <div class="flex items-center gap-4 text-xs text-slate-400">
+              <span>📅 2025-03-17 14:15</span>
+              <span>⏱ 2:11</span>
+              <span>🤖 AA 추천 활용: 1건</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 ml-4">
+            <div class="text-right">
+              <div class="flex items-center gap-1 justify-end mb-1">
+                <span class="text-xs">😐</span>
+                <div class="w-16 bg-slate-100 rounded-full h-1.5"><div class="bg-slate-400 h-1.5 rounded-full" style="width:50%"></div></div>
+              </div>
+              <span class="text-xs text-slate-400">중립 감정</span>
+            </div>
+          </div>
+        </div>
+        <div class="flex gap-2 mt-3 flex-wrap">
+          <span class="bg-slate-100 text-slate-600 text-xs rounded-full px-2.5 py-0.5">배송지 변경</span>
+          <span class="bg-slate-100 text-slate-600 text-xs rounded-full px-2.5 py-0.5">출고 후</span>
+        </div>
+      </div>
+
+      <!-- 이력 3 -->
+      <div onclick="openDetail(2)" class="bg-white rounded-xl border border-slate-200 p-5 cursor-pointer card-hover">
+        <div class="flex items-start justify-between">
+          <div class="flex-1">
+            <div class="flex items-center gap-3 mb-2">
+              <span class="text-sm font-semibold text-slate-800">010-****-6789</span>
+              <span class="bg-primary-light text-primary text-xs rounded-full px-2 py-0.5">보이스봇 에스컬레이션</span>
+              <span class="bg-emerald-50 text-emerald-700 text-xs rounded-full px-2 py-0.5">완료</span>
+            </div>
+            <p class="text-sm text-slate-600 mb-2">카드 결제 오류 안내 — 카드사 점검 시간 안내 후 재시도 안내 완료.</p>
+            <div class="flex items-center gap-4 text-xs text-slate-400">
+              <span>📅 2025-03-17 13:58</span>
+              <span>⏱ 4:55</span>
+              <span>🤖 AA 추천 활용: 5건</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 ml-4">
+            <div class="text-right">
+              <div class="flex items-center gap-1 justify-end mb-1">
+                <span class="text-xs text-red-500">😠</span>
+                <div class="w-16 bg-red-100 rounded-full h-1.5"><div class="bg-red-400 h-1.5 rounded-full" style="width:80%"></div></div>
+              </div>
+              <span class="text-xs text-slate-400">부정 감정</span>
+            </div>
+          </div>
+        </div>
+        <div class="flex gap-2 mt-3 flex-wrap">
+          <span class="bg-slate-100 text-slate-600 text-xs rounded-full px-2.5 py-0.5">결제 오류</span>
+          <span class="bg-slate-100 text-slate-600 text-xs rounded-full px-2.5 py-0.5">카드사 점검</span>
+        </div>
+      </div>
+
+      <!-- 이력 4 -->
+      <div onclick="openDetail(3)" class="bg-white rounded-xl border border-slate-200 p-5 cursor-pointer card-hover">
+        <div class="flex items-start justify-between">
+          <div class="flex-1">
+            <div class="flex items-center gap-3 mb-2">
+              <span class="text-sm font-semibold text-slate-800">010-****-0011</span>
+              <span class="bg-primary-light text-primary text-xs rounded-full px-2 py-0.5">보이스봇 에스컬레이션</span>
+              <span class="bg-emerald-50 text-emerald-700 text-xs rounded-full px-2 py-0.5">완료</span>
+            </div>
+            <p class="text-sm text-slate-600 mb-2">상품 사이즈 교환 요청 — 교환 접수 처리 완료. 수거 예정일 3/19 안내.</p>
+            <div class="flex items-center gap-4 text-xs text-slate-400">
+              <span>📅 2025-03-17 13:22</span>
+              <span>⏱ 3:10</span>
+              <span>🤖 AA 추천 활용: 2건</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 ml-4">
+            <div class="text-right">
+              <div class="flex items-center gap-1 justify-end mb-1">
+                <span class="text-xs text-emerald-500">😊</span>
+                <div class="w-16 bg-emerald-100 rounded-full h-1.5"><div class="bg-emerald-400 h-1.5 rounded-full" style="width:70%"></div></div>
+              </div>
+              <span class="text-xs text-slate-400">긍정 감정</span>
+            </div>
+          </div>
+        </div>
+        <div class="flex gap-2 mt-3 flex-wrap">
+          <span class="bg-emerald-50 text-emerald-700 text-xs rounded-full px-2.5 py-0.5">교환</span>
+          <span class="bg-slate-100 text-slate-600 text-xs rounded-full px-2.5 py-0.5">사이즈</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 페이지네이션 -->
+    <div class="flex items-center justify-center gap-2 mt-6 text-sm">
+      <button class="px-3 py-1.5 border border-slate-300 text-slate-500 rounded-lg hover:bg-slate-50 text-xs">← 이전</button>
+      <button class="px-3 py-1.5 bg-primary text-white rounded-lg text-xs">1</button>
+      <button class="px-3 py-1.5 border border-slate-300 text-slate-600 rounded-lg hover:bg-slate-50 text-xs">2</button>
+      <button class="px-3 py-1.5 border border-slate-300 text-slate-600 rounded-lg hover:bg-slate-50 text-xs">3</button>
+      <span class="text-slate-400 text-xs">...</span>
+      <button class="px-3 py-1.5 border border-slate-300 text-slate-600 rounded-lg hover:bg-slate-50 text-xs">13</button>
+      <button class="px-3 py-1.5 border border-slate-300 text-slate-500 rounded-lg hover:bg-slate-50 text-xs">다음 →</button>
+    </div>
+  </main>
+
+  <!-- 상세 드로어 -->
+  <div id="detailDrawer" class="fixed inset-0 z-40 flex justify-end pointer-events-none">
+    <div class="w-full max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-300 pointer-events-auto flex flex-col" id="drawerPanel">
+      <div class="p-5 border-b border-slate-100 flex items-center justify-between">
+        <h2 class="text-base font-semibold text-slate-900">상담 상세</h2>
+        <button onclick="closeDetail()" class="text-slate-400 hover:text-slate-600 text-xl">×</button>
+      </div>
+      <div class="flex-1 overflow-y-auto p-5 space-y-5">
+        <div>
+          <p class="text-xs text-slate-400 mb-1">고객 전화번호</p>
+          <p class="text-sm font-semibold text-slate-800">010-****-5678</p>
+        </div>
+        <div>
+          <p class="text-xs text-slate-400 mb-1">상담 일시 · 시간</p>
+          <p class="text-sm text-slate-700">2025-03-17 14:32 · 3분 47초</p>
+        </div>
+        <div>
+          <p class="text-xs text-slate-400 mb-1">처리 결과</p>
+          <span class="bg-emerald-50 text-emerald-700 text-xs rounded-full px-2.5 py-1">완료</span>
+        </div>
+        <div>
+          <p class="text-xs text-slate-400 mb-2">AI 요약</p>
+          <p class="text-sm text-slate-700 bg-primary-light rounded-lg p-3">앱 내 환불 버튼이 작동하지 않아 수동으로 환불 접수 처리함. 고객 불만 고조 후 해결. 기술팀 버그 보고 완료.</p>
+        </div>
+        <div>
+          <p class="text-xs text-slate-400 mb-2">상담원 메모</p>
+          <p class="text-sm text-slate-600 bg-amber-50 rounded-lg p-3">주문번호 #ORD-2025-3847. 환불 처리 완료. 앱 버그 재현 스크린샷 기술팀 Slack 전달.</p>
+        </div>
+        <div>
+          <p class="text-xs text-slate-400 mb-2">활용한 추천카드</p>
+          <div class="space-y-2">
+            <div class="p-2.5 bg-slate-50 rounded-lg text-xs text-slate-600">📌 환불 접수 처리 절차 안내 — 복사 사용</div>
+            <div class="p-2.5 bg-slate-50 rounded-lg text-xs text-slate-600">📌 버그 리포트 템플릿 — 복사 사용</div>
+          </div>
+        </div>
+      </div>
+      <div class="p-5 border-t border-slate-100">
+        <button onclick="closeDetail()" class="w-full py-2.5 border border-slate-300 text-slate-600 font-medium rounded-lg hover:bg-slate-50 text-sm">닫기</button>
+      </div>
+    </div>
+  </div>
+  <div id="drawerOverlay" class="hidden fixed inset-0 bg-black/30 z-30" onclick="closeDetail()"></div>
+
+  <script>
+    function openDetail(idx) {
+      document.getElementById('drawerPanel').classList.remove('translate-x-full');
+      document.getElementById('drawerOverlay').classList.remove('hidden');
+      document.getElementById('detailDrawer').classList.remove('pointer-events-none');
+    }
+    function closeDetail() {
+      document.getElementById('drawerPanel').classList.add('translate-x-full');
+      document.getElementById('drawerOverlay').classList.add('hidden');
+      document.getElementById('detailDrawer').classList.add('pointer-events-none');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <!-- REQ-121~135 | SC-ADMIN-07 | TC-121 -->
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AICC SaaS — 구독·과금</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{colors:{primary:{DEFAULT:'#4F46E5',light:'#EEF2FF',dark:'#3730A3'}},fontFamily:{sans:['Pretendard','sans-serif']}}}}</script>
+  <style>body{font-family:'Pretendard',sans-serif;} .modal-bg{background:rgba(0,0,0,0.4);}</style>
+</head>
+<body class="bg-slate-100 min-h-screen flex">
+  <!-- 사이드바 -->
+  <aside class="w-60 min-h-screen bg-slate-900 flex flex-col fixed left-0 top-0">
+    <div class="p-5 border-b border-slate-700 flex items-center gap-2">
+      <div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center"><span class="text-white font-bold text-sm">AI</span></div>
+      <span class="font-bold text-white">AICC SaaS</span>
+    </div>
+    <nav class="flex-1 p-3 space-y-0.5 mt-2">
+      <a href="SC-ADMIN-01-dashboard.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white text-sm">📊 대시보드</a>
+      <a href="SC-ADMIN-02-agents.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white text-sm">👥 상담원 관리</a>
+      <a href="SC-ADMIN-03-voicebot.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white text-sm">🤖 보이스봇 설정</a>
+      <a href="SC-ADMIN-04-knowledge.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white text-sm">📚 지식기반 관리</a>
+      <a href="SC-ADMIN-05-logs.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white text-sm">📋 대화 로그</a>
+      <a href="SC-ADMIN-06-reports.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white text-sm">📈 성과 리포트</a>
+      <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/20 text-primary font-medium text-sm">💳 구독·과금</a>
+    </nav>
+  </aside>
+
+  <main class="ml-60 flex-1 p-6">
+    <div class="flex items-center justify-between mb-6">
+      <div>
+        <h1 class="text-2xl font-bold text-slate-900">구독·과금</h1>
+        <p class="text-sm text-slate-500 mt-0.5">플랜, 사용량, 결제수단, 청구서를 관리합니다</p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-3 gap-5 mb-6">
+      <!-- 현재 플랜 -->
+      <div class="col-span-2 bg-white rounded-xl border border-slate-200 p-6">
+        <div class="flex items-start justify-between mb-4">
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <h2 class="text-lg font-bold text-slate-900">Growth 플랜</h2>
+              <span class="bg-primary-light text-primary text-xs font-medium rounded-full px-2.5 py-0.5">현재 플랜</span>
+            </div>
+            <p class="text-2xl font-bold text-slate-900">149만원<span class="text-base font-normal text-slate-400">/월</span></p>
+            <p class="text-sm text-slate-500 mt-0.5">다음 결제일: 2025-04-01 (자동 갱신)</p>
+          </div>
+          <button onclick="openUpgradeModal()" class="px-4 py-2 bg-primary text-white font-medium rounded-lg text-sm hover:bg-primary-dark">플랜 변경</button>
+        </div>
+        <!-- 사용량 게이지 -->
+        <div class="space-y-4">
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-sm text-slate-700 font-medium">월 통화 수</span>
+              <span class="text-sm text-slate-500">3,820 / 5,000건 <span class="text-primary font-semibold">(76%)</span></span>
+            </div>
+            <div class="w-full bg-slate-100 rounded-full h-2.5">
+              <div class="bg-primary h-2.5 rounded-full transition-all" style="width:76%"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-sm text-slate-700 font-medium">상담원 계정</span>
+              <span class="text-sm text-slate-500">12 / 30명 <span class="text-emerald-600 font-semibold">(40%)</span></span>
+            </div>
+            <div class="w-full bg-slate-100 rounded-full h-2.5">
+              <div class="bg-emerald-400 h-2.5 rounded-full" style="width:40%"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-sm text-slate-700 font-medium">지식기반 용량</span>
+              <span class="text-sm text-slate-500">2.3GB / 10GB <span class="text-emerald-600 font-semibold">(23%)</span></span>
+            </div>
+            <div class="w-full bg-slate-100 rounded-full h-2.5">
+              <div class="bg-emerald-400 h-2.5 rounded-full" style="width:23%"></div>
+            </div>
+          </div>
+        </div>
+        <!-- 초과 경고 -->
+        <div class="mt-4 p-3 bg-amber-50 border border-amber-200 rounded-lg flex items-center gap-2">
+          <span class="text-amber-500">⚠️</span>
+          <p class="text-xs text-amber-800">이번 달 통화 사용량이 76%를 초과했습니다. 5,000건 초과 시 건당 200원이 추가 청구됩니다.</p>
+        </div>
+      </div>
+
+      <!-- 결제수단 -->
+      <div class="bg-white rounded-xl border border-slate-200 p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-sm font-semibold text-slate-800">결제수단</h2>
+          <button onclick="openCardModal()" class="text-xs text-primary hover:underline">+ 추가</button>
+        </div>
+        <div class="space-y-3">
+          <div class="p-3 border-2 border-primary rounded-xl bg-primary-light">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-sm font-semibold text-slate-800">신한카드</span>
+              <span class="text-xs bg-primary text-white rounded-full px-2 py-0.5">기본</span>
+            </div>
+            <p class="text-slate-600 text-sm">**** **** **** 1234</p>
+            <p class="text-xs text-slate-400 mt-1">만료: 2027-08</p>
+          </div>
+          <div class="p-3 border border-slate-200 rounded-xl hover:border-primary cursor-pointer">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-sm font-medium text-slate-700">국민카드</span>
+              <button class="text-xs text-slate-400 hover:text-red-500">삭제</button>
+            </div>
+            <p class="text-slate-500 text-sm">**** **** **** 5678</p>
+            <p class="text-xs text-slate-400 mt-1">만료: 2026-12</p>
+          </div>
+        </div>
+        <div class="mt-4 pt-4 border-t border-slate-100">
+          <p class="text-xs text-slate-500">세금계산서 수신처</p>
+          <p class="text-sm text-slate-700 mt-1">billing@ecommerce.co.kr</p>
+          <button class="text-xs text-primary hover:underline mt-1">변경</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 청구서 목록 -->
+    <div class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+        <h2 class="text-sm font-semibold text-slate-800">청구서 내역</h2>
+        <span class="text-xs text-slate-400">최근 12개월</span>
+      </div>
+      <table class="w-full text-sm">
+        <thead class="bg-slate-50 border-b border-slate-200">
+          <tr>
+            <th class="text-left py-3 px-5 text-xs font-semibold text-slate-500">청구 기간</th>
+            <th class="text-left py-3 px-5 text-xs font-semibold text-slate-500">플랜</th>
+            <th class="text-left py-3 px-5 text-xs font-semibold text-slate-500">사용량 추가</th>
+            <th class="text-right py-3 px-5 text-xs font-semibold text-slate-500">청구 금액</th>
+            <th class="text-left py-3 px-5 text-xs font-semibold text-slate-500">결제 상태</th>
+            <th class="py-3 px-5"></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-b border-slate-50 hover:bg-primary-light">
+            <td class="py-3 px-5 text-slate-700 font-medium">2025년 3월</td>
+            <td class="py-3 px-5 text-slate-600">Growth</td>
+            <td class="py-3 px-5 text-slate-500 text-xs">—</td>
+            <td class="py-3 px-5 text-right font-semibold text-slate-900">1,490,000원</td>
+            <td class="py-3 px-5"><span class="bg-amber-50 text-amber-700 text-xs rounded-full px-2 py-0.5">예정 (4/1)</span></td>
+            <td class="py-3 px-5 text-right"><button class="text-xs text-slate-400 hover:text-primary">미리보기</button></td>
+          </tr>
+          <tr class="border-b border-slate-50 hover:bg-primary-light">
+            <td class="py-3 px-5 text-slate-700 font-medium">2025년 2월</td>
+            <td class="py-3 px-5 text-slate-600">Growth</td>
+            <td class="py-3 px-5 text-slate-500 text-xs">+98,000원 (490건 초과)</td>
+            <td class="py-3 px-5 text-right font-semibold text-slate-900">1,588,000원</td>
+            <td class="py-3 px-5"><span class="bg-emerald-50 text-emerald-700 text-xs rounded-full px-2 py-0.5">✓ 결제완료</span></td>
+            <td class="py-3 px-5 text-right flex gap-3 justify-end">
+              <button class="text-xs text-primary hover:underline">영수증</button>
+              <button class="text-xs text-slate-400 hover:text-primary">세금계산서</button>
+            </td>
+          </tr>
+          <tr class="border-b border-slate-50 hover:bg-primary-light">
+            <td class="py-3 px-5 text-slate-700 font-medium">2025년 1월</td>
+            <td class="py-3 px-5 text-slate-600">Growth</td>
+            <td class="py-3 px-5 text-slate-500 text-xs">—</td>
+            <td class="py-3 px-5 text-right font-semibold text-slate-900">1,490,000원</td>
+            <td class="py-3 px-5"><span class="bg-emerald-50 text-emerald-700 text-xs rounded-full px-2 py-0.5">✓ 결제완료</span></td>
+            <td class="py-3 px-5 text-right flex gap-3 justify-end">
+              <button class="text-xs text-primary hover:underline">영수증</button>
+              <button class="text-xs text-slate-400 hover:text-primary">세금계산서</button>
+            </td>
+          </tr>
+          <tr class="hover:bg-primary-light">
+            <td class="py-3 px-5 text-slate-700 font-medium">2024년 12월</td>
+            <td class="py-3 px-5 text-slate-600">Starter</td>
+            <td class="py-3 px-5 text-slate-500 text-xs">플랜 업그레이드 (12/15)</td>
+            <td class="py-3 px-5 text-right font-semibold text-slate-900">724,516원</td>
+            <td class="py-3 px-5"><span class="bg-emerald-50 text-emerald-700 text-xs rounded-full px-2 py-0.5">✓ 결제완료</span></td>
+            <td class="py-3 px-5 text-right flex gap-3 justify-end">
+              <button class="text-xs text-primary hover:underline">영수증</button>
+              <button class="text-xs text-slate-400 hover:text-primary">세금계산서</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- 플랜 변경 모달 -->
+  <div id="upgradeModal" class="hidden fixed inset-0 modal-bg flex items-center justify-center z-50">
+    <div class="bg-white rounded-2xl p-6 w-[600px] shadow-xl">
+      <div class="flex items-center justify-between mb-5">
+        <h3 class="text-lg font-semibold text-slate-900">플랜 변경</h3>
+        <button onclick="document.getElementById('upgradeModal').classList.add('hidden')" class="text-slate-400 text-xl">×</button>
+      </div>
+      <div class="grid grid-cols-3 gap-3 mb-5">
+        <div class="border border-slate-200 rounded-xl p-4 text-center hover:border-primary cursor-pointer">
+          <p class="font-semibold text-slate-800 mb-1">Starter</p>
+          <p class="text-2xl font-bold text-slate-900 mb-1">49<span class="text-sm font-normal text-slate-400">만원/월</span></p>
+          <p class="text-xs text-slate-500">콜 1,000건 / 상담원 5명</p>
+          <p class="text-xs text-amber-600 mt-2">⬇ 다운그레이드</p>
+        </div>
+        <div class="border-2 border-primary rounded-xl p-4 text-center bg-primary-light">
+          <p class="font-semibold text-primary mb-1">Growth</p>
+          <p class="text-2xl font-bold text-primary mb-1">149<span class="text-sm font-normal text-primary/60">만원/월</span></p>
+          <p class="text-xs text-primary/70">콜 5,000건 / 상담원 30명</p>
+          <p class="text-xs text-primary font-medium mt-2">✓ 현재 플랜</p>
+        </div>
+        <div class="border border-slate-200 rounded-xl p-4 text-center hover:border-primary cursor-pointer">
+          <p class="font-semibold text-slate-800 mb-1">Scale</p>
+          <p class="text-2xl font-bold text-slate-900 mb-1">299<span class="text-sm font-normal text-slate-400">만원/월</span></p>
+          <p class="text-xs text-slate-500">콜 무제한 / 상담원 무제한</p>
+          <p class="text-xs text-emerald-600 mt-2">⬆ 업그레이드 권장</p>
+        </div>
+      </div>
+      <div class="p-3 bg-slate-50 rounded-lg text-xs text-slate-500 mb-5">
+        플랜 변경은 즉시 적용되며, 잔여 기간 사용량은 일할 정산됩니다.
+      </div>
+      <div class="flex gap-3">
+        <button onclick="document.getElementById('upgradeModal').classList.add('hidden')" class="flex-1 py-2.5 border border-slate-300 text-slate-600 font-medium rounded-lg">취소</button>
+        <button onclick="document.getElementById('upgradeModal').classList.add('hidden')" class="flex-1 py-2.5 bg-primary text-white font-medium rounded-lg hover:bg-primary-dark">Scale로 업그레이드</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 카드 추가 모달 -->
+  <div id="cardModal" class="hidden fixed inset-0 modal-bg flex items-center justify-center z-50">
+    <div class="bg-white rounded-2xl p-6 w-96 shadow-xl">
+      <div class="flex items-center justify-between mb-5">
+        <h3 class="text-lg font-semibold text-slate-900">결제수단 추가</h3>
+        <button onclick="document.getElementById('cardModal').classList.add('hidden')" class="text-slate-400 text-xl">×</button>
+      </div>
+      <div class="space-y-3">
+        <div><label class="block text-sm font-medium text-slate-700 mb-1">카드 번호</label><input type="text" placeholder="0000 0000 0000 0000" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary" /></div>
+        <div class="grid grid-cols-2 gap-3">
+          <div><label class="block text-sm font-medium text-slate-700 mb-1">만료일</label><input type="text" placeholder="MM/YY" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary" /></div>
+          <div><label class="block text-sm font-medium text-slate-700 mb-1">CVC</label><input type="text" placeholder="000" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary" /></div>
+        </div>
+      </div>
+      <div class="flex gap-3 mt-6">
+        <button onclick="document.getElementById('cardModal').classList.add('hidden')" class="flex-1 py-2.5 border border-slate-300 text-slate-600 font-medium rounded-lg">취소</button>
+        <button onclick="document.getElementById('cardModal').classList.add('hidden')" class="flex-1 py-2.5 bg-primary text-white font-medium rounded-lg hover:bg-primary-dark">추가</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openUpgradeModal() { document.getElementById('upgradeModal').classList.remove('hidden'); }
+    function openCardModal() { document.getElementById('cardModal').classList.remove('hidden'); }
+  </script>
+</body>
+</html>

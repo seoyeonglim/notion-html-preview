@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AICC SaaS — 화면 목록</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{colors:{primary:{DEFAULT:'#4F46E5',light:'#EEF2FF',dark:'#3730A3'}},fontFamily:{sans:['Pretendard','sans-serif']}}}}</script>
+  <style>
+    body{font-family:'Pretendard',sans-serif;}
+    .screen-card{transition:transform 0.15s, box-shadow 0.15s;}
+    .screen-card:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(79,70,229,0.15);}
+    .preview-frame{width:100%;height:180px;border:none;pointer-events:none;transform:scale(0.5);transform-origin:top left;border-radius:4px;}
+    .preview-wrap{height:180px;overflow:hidden;border-radius:8px 8px 0 0;background:#f8fafc;position:relative;}
+    .preview-wrap iframe{width:200%;height:360px;transform:scale(0.5);transform-origin:top left;}
+    .tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;font-weight:500;}
+  </style>
+</head>
+<body class="bg-slate-50 min-h-screen">
+
+  <!-- 헤더 -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-10">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-primary flex items-center justify-center shadow-md shadow-primary/30">
+          <span class="text-white font-bold text-sm">AI</span>
+        </div>
+        <div>
+          <h1 class="text-lg font-bold text-slate-900">AICC SaaS</h1>
+          <p class="text-xs text-slate-400">UI 프로토타입 · 전체 화면 목록</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-4">
+        <div class="flex gap-2 text-xs">
+          <button onclick="filterGroup('all')" id="btn-all" class="px-3 py-1.5 bg-primary text-white rounded-full font-medium">전체</button>
+          <button onclick="filterGroup('ob')" id="btn-ob" class="px-3 py-1.5 bg-white border border-slate-200 text-slate-600 rounded-full hover:border-primary hover:text-primary">온보딩</button>
+          <button onclick="filterGroup('admin')" id="btn-admin" class="px-3 py-1.5 bg-white border border-slate-200 text-slate-600 rounded-full hover:border-primary hover:text-primary">관리 콘솔</button>
+          <button onclick="filterGroup('aa')" id="btn-aa" class="px-3 py-1.5 bg-white border border-slate-200 text-slate-600 rounded-full hover:border-primary hover:text-primary">Agent Assist</button>
+        </div>
+        <span class="text-xs text-slate-400 font-medium">MVP 16화면</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-6 py-8">
+
+    <!-- 온보딩 섹션 -->
+    <section id="section-ob" class="mb-10">
+      <div class="flex items-center gap-3 mb-5">
+        <div class="w-8 h-8 rounded-lg bg-emerald-100 flex items-center justify-center text-lg">🚀</div>
+        <div>
+          <h2 class="text-base font-bold text-slate-900">온보딩 플로우</h2>
+          <p class="text-xs text-slate-400">신규 고객 가입 → 설정 → 완료 (FLOW-01)</p>
+        </div>
+        <span class="ml-auto text-xs text-slate-400">3화면</span>
+      </div>
+      <div class="grid grid-cols-4 gap-4">
+        <a href="SC-OB-01-signup.html" target="_blank" class="screen-card bg-white rounded-xl border border-slate-200 overflow-hidden block">
+          <div class="preview-wrap">
+            <iframe src="SC-OB-01-signup.html" loading="lazy" title="SC-OB-01"></iframe>
+          </div>
+          <div class="p-4">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-bold text-slate-400">SC-OB-01</span>
+              <span class="tag bg-emerald-50 text-emerald-700">온보딩</span>
+            </div>
+            <p class="text-sm font-semibold text-slate-800">플랜 선택 · 회원가입</p>
+            <p class="text-xs text-slate-400 mt-0.5">Starter / Growth / Scale 플랜 카드 + 가입 폼</p>
+            <p class="text-xs text-primary mt-2">REQ-121~135</p>
+          </div>
+        </a>
+        <a href="SC-OB-02-onboarding.html" target="_blank" class="screen-card bg-white rounded-xl border border-slate-200 overflow-hidden block">
+          <div class="preview-wrap">
+            <iframe src="SC-OB-02-onboarding.html" loading="lazy" title="SC-OB-02"></iframe>
+          </div>
+          <div class="p-4">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-bold text-slate-400">SC-OB-02</span>
+              <span class="tag bg-emerald-50 text-emerald-700">온보딩</span>
+            </div>
+            <p class="text-sm font-semibold text-slate-800">5단계 온보딩 위자드</p>
+            <p class="text-xs text-slate-400 mt-0.5">기본정보 / 결제 / DID / 지식기반 / 샌드박스 테스트</p>
+            <p class="text-xs text-primary mt-2">REQ-122</p>
+          </div>
+        </a>
+        <a href="SC-OB-03-complete.html" target="_blank" class="screen-card bg-white rounded-xl border border-slate-200 overflow-hidden block">
+          <div class="preview-wrap">
+            <iframe src="SC-OB-03-complete.html" loading="lazy" title="SC-OB-03"></iframe>
+          </div>
+          <div class="p-4">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-bold text-slate-400">SC-OB-03</span>
+              <span class="tag bg-emerald-50 text-emerald-700">온보딩</span>
+            </div>
+            <p class="text-sm font-semibold text-slate-800">온보딩 완료</p>
+            <p class="text-xs text-slate-400 mt-0.5">설정 요약 카드 + 다음 추천 액션</p>
+            <p class="text-xs text-primary mt-2">REQ-122</p>
+          </div>
+        </a>
+        <!-- 빈 슬롯 -->
+        <div class="border-2 border-dashed border-slate-200 rounded-xl flex items-center justify-center text-slate-300 text-sm">
+          <div class="text-center">
+            <p class="text-2xl mb-1">＋</p>
+            <p class="text-xs">Phase 2 예정</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 관리 콘솔 섹션 -->
+    <section id="section-admin" class="mb-10">
+      <div class="flex items-center gap-3 mb-5">
+        <div class="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-lg">⚙️</div>
+        <div>
+          <h2 class="text-base font-bold text-slate-900">관리 콘솔</h2>
+          <p class="text-xs text-slate-400">운영 관리자용 대시보드 및 설정 화면</p>
+        </div>
+        <span class="ml-auto text-xs text-slate-400">8화면</span>
+      </div>
+      <div class="grid grid-cols-4 gap-4">
+        <a href="SC-ADMIN-00-login.html" target="_blank" class="screen-card bg-white rounded-xl border border-slate-200 overflow-hidden block">
+          <div class="preview-wrap">
+            <iframe src="SC-ADMIN-00-login.html" loading="lazy" title="SC-ADMIN-00"></iframe>
+          </div>
+          <div class="p-4">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-bold text-slate-400">SC-ADMIN-00</span>
+              <span class="tag bg-primary-light text-primary">관리 콘솔</span>
+            </div>
+            <p class="text-sm font-semibold text-slate-800">관리자 로그인</p>
+            <p class="text-xs text-slate-400 mt-0.5">이메일 로그인 + MFA 이메일 인증</p>
+            <p class="text-xs text-primary mt-2">REQ-093</p>
+          </div>
+        </a>
+        <a href="SC-ADMIN-01-dashboard.html" target="_blank" class="screen-card bg-white rounded-xl border border-slate-200 overflow-hidden block">
+          <div class="preview-wrap">
+            <iframe src="SC-ADMIN-01-dashboard.html" loading="lazy" title="SC-ADMIN-01"></iframe>
+          </div>
+          <div class="p-4">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-bold text-slate-400">SC-ADMIN-01</span>
+              <span class="tag bg-primary-light text-primary">관리 콘솔</span>
+            </div>
+            <p class="text-sm font-semibold text-slate-800">실시간 대시보드</p>
+            <p class="text-xs text-slate-400 mt-0.5">KPI 카드 4종 + Chart.js 차트 + 로그</p>
+            <p class="text-xs text-primary mt-2">REQ-081~090</p>
+          </div>
+        </a>
+        <a href="SC-ADMIN-02-agents.html" target="_blank" class="screen-card bg-white rounded-xl border border-slate-200 overflow-hidden block">
+          <div class="preview-wrap">
+            <iframe src="SC-ADMIN-02-agents.html" loading="lazy" title="SC-ADMIN-02"></iframe>
+          </div>
+          <div class="p-4">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-bold text-slate-400">SC-ADMIN-02</span>
+              <span class="tag bg-primary-light text-primary">관리 콘솔</span>
+            </div>
+            <p class="text-sm font-semibold text-slate-800">상담원 계정 관리</p>
+            <p class="text-xs text-slate-400 mt-0.5">계정 CRUD + 역할/상태 + 비활성화 모달</p>
+            <p class="text-xs text-primary mt-2">REQ-092~093</p>
+          </div>
+        </a>
+        <a href="SC-ADMIN-03-voicebot.html" target="_blank" class="screen-card bg-white rounded-xl border border-slate-200 overflow-hidden block">
+          <div class="preview-wrap">
+            <iframe src="SC-ADMIN-03-voicebot.html" loading="lazy" title="SC-ADMIN-03"></iframe>
+          </div>
+          <div class="p-4">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-bold text-slate-400">SC-ADMIN-03</span>
+              <span class="tag bg-primary-light text-primary">관리 콘솔</span>
+            </div>
+            <p class="text-sm font-semibold text-slate-800">보이스봇 설정</p>
+            <p class="text-xs text-slate-400 mt-0.5">시나리오 플로우 에디터 / 운영시간 / 프롬프트</p>
+            <p class="text-xs text-primary mt-2">REQ-011~030</p>
+          </div>
+        </a>
+        <a href="SC-ADMIN-04-knowledge.html" target="_blank" class="screen-card bg-white rounded-xl border border-slate-200 overflow-hidden block">
+          <div class="preview-wrap">
+            <iframe src="SC-ADMIN-04-knowledge.html" loading="lazy" title="SC-ADMIN-04"></iframe>
+          </div>
+          <div class="p-4">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-bold text-slate-400">SC-ADMIN-04</span>
+              <span class="tag bg-primary-light text-primary">관리 콘솔</span>
+            </div>
+            <p class="text-sm font-semibold text-slate-800">지식기반 관리</p>
+            <p class="text-xs text-slate-400 mt-0.5">문서 업로드 / FAQ 편집 / 토픽 / 품질 테스트</p>
+            <p class="text-xs text-primary mt-2">REQ-061~075</p>
+          </div>
+        </a>
+        <a href="SC-ADMIN-05-logs.html" target="_blank" class="screen-card bg-white rounded-xl border border-slate-200 overflow-hidden block">
+          <div class="preview-wrap">
+            <iframe src="SC-ADMIN-05-logs.html" loading="lazy" title="SC-ADMIN-05"></iframe>
+          </div>
+          <div class="p-4">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-bold text-slate-400">SC-ADMIN-05</span>
+              <span class="tag bg-primary-light text-primary">관리 콘솔</span>
+            </div>
+            <p class="text-sm font-semibold text-slate-800">대화 로그</p>
+            <p class="text-xs text-slate-400 mt-0.5">좌우 분할 패널 + 감정 타임라인 + 스크립트</p>
+            <p class="text-xs text-primary mt-2">REQ-101~110</p>
+          </div>
+        </a>
+        <a href="SC-ADMIN-06-reports.html" target="_blank" class="screen-card bg-white rounded-xl border border-slate-200 overflow-hidden block">
+          <div class="preview-wrap">
+            <iframe src="SC-ADMIN-06-reports.html" loading="lazy" title="SC-ADMIN-06"></iframe>
+          </div>
+          <div class="p-4">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-bold text-slate-400">SC-ADMIN-06</span>
+              <span class="tag bg-primary-light text-primary">관리 콘솔</span>
+            </div>
+            <p class="text-sm font-semibold text-slate-800">성과 리포트</p>
+            <p class="text-xs text-slate-400 mt-0.5">KPI 4종 + 바/라인/도넛 Chart.js + 상담원별 성과</p>
+            <p class="text-xs text-primary mt-2">REQ-111~120</p>
+          </div>
+        </a>
+        <a href="SC-ADMIN-07-billing.html" target="_blank" class="screen-card bg-white rounded-xl border border-slate-200 overflow-hidden block">
+          <div class="preview-wrap">
+            <iframe src="SC-ADMIN-07-billing.html" loading="lazy" title="SC-ADMIN-07"></iframe>
+          </div>
+          <div class="p-4">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-bold text-slate-400">SC-ADMIN-07</span>
+              <span class="tag bg-primary-light text-primary">관리 콘솔</span>
+            </div>
+            <p class="text-sm font-semibold text-slate-800">구독·과금</p>
+            <p class="text-xs text-slate-400 mt-0.5">플랜 사용량 게이지 + 결제수단 + 청구서 이력</p>
+            <p class="text-xs text-primary mt-2">REQ-121~135</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Agent Assist 섹션 -->
+    <section id="section-aa">
+      <div class="flex items-center gap-3 mb-5">
+        <div class="w-8 h-8 rounded-lg bg-amber-100 flex items-center justify-center text-lg">🎧</div>
+        <div>
+          <h2 class="text-base font-bold text-slate-900">Agent Assist</h2>
+          <p class="text-xs text-slate-400">상담원 전용 실시간 AI 보조 화면</p>
+        </div>
+        <span class="ml-auto text-xs text-slate-400">5화면</span>
+      </div>
+      <div class="grid grid-cols-4 gap-4">
+        <a href="SC-AA-00-login.html" target="_blank" class="screen-card bg-white rounded-xl border border-slate-200 overflow-hidden block">
+          <div class="preview-wrap" style="background:#0f172a;">
+            <iframe src="SC-AA-00-login.html" loading="lazy" title="SC-AA-00"></iframe>
+          </div>
+          <div class="p-4">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-bold text-slate-400">SC-AA-00</span>
+              <span class="tag bg-amber-50 text-amber-700">Agent Assist</span>
+            </div>
+            <p class="text-sm font-semibold text-slate-800">상담원 로그인</p>
+            <p class="text-xs text-slate-400 mt-0.5">다크 테마 로그인 + 출근 상태 선택</p>
+            <p class="text-xs text-primary mt-2">REQ-031</p>
+          </div>
+        </a>
+        <a href="SC-AA-01-standby.html" target="_blank" class="screen-card bg-white rounded-xl border border-slate-200 overflow-hidden block">
+          <div class="preview-wrap">
+            <iframe src="SC-AA-01-standby.html" loading="lazy" title="SC-AA-01"></iframe>
+          </div>
+          <div class="p-4">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-bold text-slate-400">SC-AA-01</span>
+              <span class="tag bg-amber-50 text-amber-700">Agent Assist</span>
+            </div>
+            <p class="text-sm font-semibold text-slate-800">대기 화면</p>
+            <p class="text-xs text-slate-400 mt-0.5">당일 처리 현황 + 전화 수신 시뮬레이션</p>
+            <p class="text-xs text-primary mt-2">REQ-031</p>
+          </div>
+        </a>
+        <a href="SC-AA-02-active-call.html" target="_blank" class="screen-card bg-white rounded-xl border border-primary overflow-hidden block shadow-md shadow-primary/10">
+          <div class="preview-wrap">
+            <iframe src="SC-AA-02-active-call.html" loading="lazy" title="SC-AA-02"></iframe>
+          </div>
+          <div class="p-4">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-bold text-primary">SC-AA-02</span>
+              <div class="flex gap-1">
+                <span class="tag bg-primary text-white">핵심 화면</span>
+                <span class="tag bg-amber-50 text-amber-700">Agent Assist</span>
+              </div>
+            </div>
+            <p class="text-sm font-semibold text-slate-800">통화 중 (4패널)</p>
+            <p class="text-xs text-slate-400 mt-0.5">고객정보 / 감정+요약 / STT전사 / 추천카드</p>
+            <p class="text-xs text-primary mt-2">REQ-031~050</p>
+          </div>
+        </a>
+        <a href="SC-AA-03-acw.html" target="_blank" class="screen-card bg-white rounded-xl border border-slate-200 overflow-hidden block">
+          <div class="preview-wrap">
+            <iframe src="SC-AA-03-acw.html" loading="lazy" title="SC-AA-03"></iframe>
+          </div>
+          <div class="p-4">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-bold text-slate-400">SC-AA-03</span>
+              <span class="tag bg-amber-50 text-amber-700">Agent Assist</span>
+            </div>
+            <p class="text-sm font-semibold text-slate-800">통화 후 처리 (ACW)</p>
+            <p class="text-xs text-slate-400 mt-0.5">3분 카운트다운 + AI 요약 편집 + 결과 입력</p>
+            <p class="text-xs text-primary mt-2">REQ-051</p>
+          </div>
+        </a>
+        <a href="SC-AA-04-history.html" target="_blank" class="screen-card bg-white rounded-xl border border-slate-200 overflow-hidden block">
+          <div class="preview-wrap">
+            <iframe src="SC-AA-04-history.html" loading="lazy" title="SC-AA-04"></iframe>
+          </div>
+          <div class="p-4">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-bold text-slate-400">SC-AA-04</span>
+              <span class="tag bg-amber-50 text-amber-700">Agent Assist</span>
+            </div>
+            <p class="text-sm font-semibold text-slate-800">상담 이력 조회</p>
+            <p class="text-xs text-slate-400 mt-0.5">카드형 이력 목록 + 슬라이드 드로어 상세</p>
+            <p class="text-xs text-primary mt-2">REQ-051~060</p>
+          </div>
+        </a>
+        <!-- 빈 슬롯 3개 -->
+        <div class="border-2 border-dashed border-slate-200 rounded-xl flex items-center justify-center text-slate-300 text-sm col-span-3 min-h-[80px]">
+          <div class="text-center">
+            <p class="text-2xl mb-1">＋</p>
+            <p class="text-xs">Phase 2 예정 화면</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 플로우 요약 -->
+    <section class="mt-10 bg-white rounded-2xl border border-slate-200 p-6">
+      <h2 class="text-sm font-bold text-slate-700 mb-4">사용자 플로우 요약</h2>
+      <div class="grid grid-cols-3 gap-4 text-xs">
+        <div class="p-4 bg-emerald-50 rounded-xl">
+          <p class="font-semibold text-emerald-800 mb-2">🚀 FLOW-01 · 셀프 온보딩</p>
+          <div class="flex items-center gap-1 text-emerald-700 flex-wrap">
+            <a href="SC-OB-01-signup.html" target="_blank" class="hover:underline bg-white rounded px-1.5 py-0.5">SC-OB-01</a>
+            <span>→</span>
+            <a href="SC-OB-02-onboarding.html" target="_blank" class="hover:underline bg-white rounded px-1.5 py-0.5">SC-OB-02</a>
+            <span>→</span>
+            <a href="SC-OB-03-complete.html" target="_blank" class="hover:underline bg-white rounded px-1.5 py-0.5">SC-OB-03</a>
+            <span>→</span>
+            <a href="SC-ADMIN-01-dashboard.html" target="_blank" class="hover:underline bg-white rounded px-1.5 py-0.5">SC-ADMIN-01</a>
+          </div>
+        </div>
+        <div class="p-4 bg-blue-50 rounded-xl">
+          <p class="font-semibold text-blue-800 mb-2">📞 FLOW-02·03 · 보이스봇 → 에스컬레이션</p>
+          <div class="flex items-center gap-1 text-blue-700 flex-wrap">
+            <span class="bg-white rounded px-1.5 py-0.5">인바운드 수신</span>
+            <span>→</span>
+            <a href="SC-AA-01-standby.html" target="_blank" class="hover:underline bg-white rounded px-1.5 py-0.5">SC-AA-01</a>
+            <span>→</span>
+            <a href="SC-AA-02-active-call.html" target="_blank" class="hover:underline bg-white rounded px-1.5 py-0.5">SC-AA-02</a>
+            <span>→</span>
+            <a href="SC-AA-03-acw.html" target="_blank" class="hover:underline bg-white rounded px-1.5 py-0.5">SC-AA-03</a>
+          </div>
+        </div>
+        <div class="p-4 bg-primary-light rounded-xl">
+          <p class="font-semibold text-primary mb-2">⚙️ FLOW-04~07 · 관리 콘솔</p>
+          <div class="flex items-center gap-1 text-primary flex-wrap">
+            <a href="SC-ADMIN-00-login.html" target="_blank" class="hover:underline bg-white rounded px-1.5 py-0.5">로그인</a>
+            <span>→</span>
+            <a href="SC-ADMIN-01-dashboard.html" target="_blank" class="hover:underline bg-white rounded px-1.5 py-0.5">대시보드</a>
+            <span>→</span>
+            <span class="bg-white rounded px-1.5 py-0.5">설정/관리</span>
+            <span>→</span>
+            <a href="SC-ADMIN-06-reports.html" target="_blank" class="hover:underline bg-white rounded px-1.5 py-0.5">리포트</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="mt-10 border-t border-slate-200 bg-white py-5 text-center text-xs text-slate-400">
+    AICC SaaS · UI 프로토타입 · MVP 16화면 · Phase 3 완료 · 2025-03-17
+  </footer>
+
+  <script>
+    function filterGroup(group) {
+      const sections = { ob: 'section-ob', admin: 'section-admin', aa: 'section-aa' };
+      const btns = ['btn-all','btn-ob','btn-admin','btn-aa'];
+
+      btns.forEach(id => {
+        document.getElementById(id).className = 'px-3 py-1.5 bg-white border border-slate-200 text-slate-600 rounded-full hover:border-primary hover:text-primary';
+      });
+      document.getElementById('btn-' + group).className = 'px-3 py-1.5 bg-primary text-white rounded-full font-medium';
+
+      if (group === 'all') {
+        Object.values(sections).forEach(id => {
+          document.getElementById(id).style.display = '';
+        });
+      } else {
+        Object.entries(sections).forEach(([key, id]) => {
+          document.getElementById(id).style.display = key === group ? '' : 'none';
+        });
+      }
+    }
+  </script>
+</body>
+</html>

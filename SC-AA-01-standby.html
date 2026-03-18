@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <!-- REQ-031 | SC-AA-01 | TC-031 -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AICC SaaS — Agent Assist · 대기</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { theme: { extend: { colors: { primary: { DEFAULT:'#4F46E5', light:'#EEF2FF', dark:'#3730A3' } }, fontFamily: { sans: ['Pretendard','sans-serif'] } } } }</script>
+  <style>body { font-family: 'Pretendard', sans-serif; } @keyframes ring { 0%,100% { transform:scale(1); } 50% { transform:scale(1.08); } } .ringing { animation: ring 0.5s ease infinite; }</style>
+</head>
+<body class="bg-slate-100 min-h-screen flex flex-col">
+
+  <header class="bg-white border-b border-slate-200 px-6 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center"><span class="text-white font-bold text-sm">AI</span></div>
+      <div>
+        <p class="font-semibold text-slate-800 text-sm">박상담 상담원</p>
+        <div class="flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span class="text-xs text-emerald-600 font-medium">대기 중</span>
+        </div>
+      </div>
+    </div>
+    <a href="SC-AA-00-login.html" class="text-sm text-slate-400 hover:text-slate-600">로그아웃</a>
+  </header>
+
+  <!-- 전화 수신 알림 배너 (hidden → 테스트로 표시) -->
+  <div id="incomingCall" class="hidden bg-emerald-500 text-white px-6 py-4 flex items-center justify-between ringing">
+    <div class="flex items-center gap-3">
+      <span class="text-2xl">📞</span>
+      <div>
+        <p class="font-semibold">인바운드 전화 수신</p>
+        <p class="text-sm text-emerald-100">010-****-5678 · 보이스봇 에스컬레이션</p>
+      </div>
+    </div>
+    <div class="flex gap-3">
+      <button onclick="document.getElementById('incomingCall').classList.add('hidden')" class="px-4 py-2 bg-white/20 text-white font-medium rounded-lg hover:bg-white/30 text-sm">거절</button>
+      <button onclick="location.href='SC-AA-02-active-call.html'" class="px-4 py-2 bg-white text-emerald-600 font-semibold rounded-lg hover:bg-emerald-50 text-sm">수락</button>
+    </div>
+  </div>
+
+  <main class="max-w-4xl mx-auto px-4 py-6 w-full">
+
+    <!-- 당일 처리 현황 -->
+    <div class="grid grid-cols-4 gap-4 mb-6">
+      <div class="bg-white rounded-xl border border-slate-200 p-4 text-center">
+        <p class="text-xs text-slate-400 mb-1">오늘 총 처리</p>
+        <p class="text-2xl font-bold text-slate-900">23<span class="text-sm font-normal text-slate-500">건</span></p>
+      </div>
+      <div class="bg-white rounded-xl border border-slate-200 p-4 text-center">
+        <p class="text-xs text-slate-400 mb-1">에스컬레이션</p>
+        <p class="text-2xl font-bold text-amber-500">18<span class="text-sm font-normal text-slate-500">건</span></p>
+      </div>
+      <div class="bg-white rounded-xl border border-slate-200 p-4 text-center">
+        <p class="text-xs text-slate-400 mb-1">평균 통화</p>
+        <p class="text-2xl font-bold text-slate-900">3:24<span class="text-sm font-normal text-slate-500"></span></p>
+      </div>
+      <div class="bg-white rounded-xl border border-slate-200 p-4 text-center">
+        <p class="text-xs text-slate-400 mb-1">Agent Assist 활용</p>
+        <p class="text-2xl font-bold text-primary">76<span class="text-sm font-normal text-slate-500">%</span></p>
+      </div>
+    </div>
+
+    <!-- 최근 상담 이력 -->
+    <div class="bg-white rounded-xl border border-slate-200 p-5">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-base font-semibold text-slate-900">오늘 상담 이력</h2>
+        <a href="SC-AA-04-history.html" class="text-sm text-primary hover:underline">전체 이력 보기 →</a>
+      </div>
+      <div class="space-y-2">
+        <div class="flex items-center gap-4 p-3 bg-slate-50 rounded-lg hover:bg-primary-light cursor-pointer" onclick="location.href='SC-AA-04-history.html'">
+          <span class="text-sm text-slate-400 w-12">14:32</span>
+          <span class="flex-1 text-sm text-slate-700">환불 버튼 오류 → 수동 접수 처리</span>
+          <span class="bg-emerald-50 text-emerald-700 rounded-full px-2 py-0.5 text-xs">완료</span>
+          <span class="text-xs text-slate-400">3:47</span>
+        </div>
+        <div class="flex items-center gap-4 p-3 bg-slate-50 rounded-lg hover:bg-primary-light cursor-pointer" onclick="location.href='SC-AA-04-history.html'">
+          <span class="text-sm text-slate-400 w-12">14:15</span>
+          <span class="flex-1 text-sm text-slate-700">배송지 변경 불가 문의</span>
+          <span class="bg-emerald-50 text-emerald-700 rounded-full px-2 py-0.5 text-xs">완료</span>
+          <span class="text-xs text-slate-400">2:11</span>
+        </div>
+        <div class="flex items-center gap-4 p-3 bg-slate-50 rounded-lg hover:bg-primary-light cursor-pointer" onclick="location.href='SC-AA-04-history.html'">
+          <span class="text-sm text-slate-400 w-12">13:58</span>
+          <span class="flex-1 text-sm text-slate-700">카드 결제 오류 안내</span>
+          <span class="bg-amber-50 text-amber-700 rounded-full px-2 py-0.5 text-xs">재상담 필요</span>
+          <span class="text-xs text-slate-400">4:55</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 테스트 패널 -->
+    <div class="mt-4 p-4 bg-white rounded-xl border border-slate-200">
+      <p class="text-xs font-semibold text-slate-500 mb-2">🧪 테스트 상태 전환</p>
+      <div class="flex gap-2 flex-wrap">
+        <button onclick="document.getElementById('incomingCall').classList.remove('hidden')" class="px-3 py-1.5 text-xs bg-emerald-50 border border-emerald-200 text-emerald-700 rounded-lg">📞 전화 수신 시뮬레이션</button>
+        <a href="SC-AA-02-active-call.html" class="px-3 py-1.5 text-xs border border-primary text-primary rounded-lg hover:bg-primary-light">→ 통화 중 화면</a>
+        <a href="SC-ADMIN-01-dashboard.html" class="px-3 py-1.5 text-xs border border-slate-300 text-slate-600 rounded-lg hover:bg-slate-50">→ 관리 콘솔</a>
+      </div>
+    </div>
+
+  </main>
+</body>
+</html>

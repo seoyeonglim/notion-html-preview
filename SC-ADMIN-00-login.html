@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <!-- REQ-093 | SC-ADMIN-00 -->
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AICC SaaS — 로그인</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{colors:{primary:{DEFAULT:'#4F46E5',light:'#EEF2FF',dark:'#3730A3'}},fontFamily:{sans:['Pretendard','sans-serif']}}}}</script>
+  <style>body{font-family:'Pretendard',sans-serif;}</style>
+</head>
+<body class="bg-slate-50 min-h-screen flex items-center justify-center">
+  <div class="w-full max-w-md px-4">
+    <!-- 로고 -->
+    <div class="text-center mb-8">
+      <div class="w-12 h-12 rounded-xl bg-primary flex items-center justify-center mx-auto mb-3"><span class="text-white font-bold text-xl">AI</span></div>
+      <h1 class="text-2xl font-bold text-slate-900">AICC SaaS</h1>
+      <p class="text-sm text-slate-500 mt-1">관리 콘솔에 로그인하세요</p>
+    </div>
+
+    <!-- 로그인 폼 -->
+    <div id="loginForm" class="bg-white rounded-2xl border border-slate-200 p-8 shadow-sm">
+      <div class="space-y-4">
+        <div id="field-email">
+          <label class="block text-sm font-medium text-slate-700 mb-1">이메일</label>
+          <input id="email" type="email" value="lee@ecommerce.co.kr" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
+          <p class="hidden error-msg text-red-500 text-xs mt-1">이메일 또는 비밀번호가 올바르지 않습니다</p>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">비밀번호</label>
+          <input id="password" type="password" value="••••••••" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
+        </div>
+        <div class="flex items-center justify-between">
+          <label class="flex items-center gap-2 text-sm text-slate-600 cursor-pointer">
+            <input type="checkbox" checked class="accent-primary" /> 로그인 상태 유지
+          </label>
+          <a href="#" class="text-sm text-primary hover:underline">비밀번호 찾기</a>
+        </div>
+      </div>
+
+      <!-- 오류 메시지 -->
+      <div id="loginError" class="hidden mt-4 p-3 bg-red-50 border border-red-200 rounded-lg text-sm text-red-700">
+        이메일 또는 비밀번호가 올바르지 않습니다. (5회 실패 시 계정이 잠깁니다)
+      </div>
+      <div id="lockError" class="hidden mt-4 p-3 bg-slate-100 border border-slate-200 rounded-lg text-sm text-slate-600">
+        비밀번호 5회 오류로 10분간 잠겼습니다. 잠시 후 다시 시도해 주세요.
+      </div>
+      <div id="sessionError" class="hidden mt-4 p-3 bg-amber-50 border border-amber-200 rounded-lg text-sm text-amber-800">
+        세션이 만료되었습니다. 다시 로그인해 주세요.
+      </div>
+
+      <button onclick="doLogin()" class="w-full mt-6 py-3 bg-primary text-white font-semibold rounded-lg hover:bg-primary-dark transition-colors">로그인</button>
+    </div>
+
+    <!-- MFA 폼 (로그인 후) -->
+    <div id="mfaForm" class="hidden bg-white rounded-2xl border border-slate-200 p-8 shadow-sm">
+      <div class="text-center mb-6">
+        <div class="text-4xl mb-2">📧</div>
+        <h2 class="text-lg font-semibold text-slate-900">이메일 인증</h2>
+        <p class="text-sm text-slate-500 mt-1">lee@ecommerce.co.kr로 인증 코드를 발송했습니다</p>
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-slate-700 mb-1 text-center">6자리 인증 코드</label>
+        <input id="mfaCode" type="text" maxlength="6" placeholder="000000" class="w-full px-3 py-3 border border-slate-300 rounded-lg text-center text-2xl font-bold tracking-[0.5em] focus:outline-none focus:ring-2 focus:ring-primary" />
+      </div>
+      <div id="mfaError" class="hidden mt-3 p-3 bg-red-50 border border-red-200 rounded-lg text-sm text-red-700">
+        인증 코드가 만료되었습니다. <button onclick="resendMFA()" class="text-primary underline ml-1">재발송</button>
+      </div>
+      <button onclick="doMFA()" class="w-full mt-5 py-3 bg-primary text-white font-semibold rounded-lg hover:bg-primary-dark">인증 완료</button>
+      <button onclick="document.getElementById('mfaForm').classList.add('hidden');document.getElementById('loginForm').classList.remove('hidden')" class="w-full mt-2 py-2 text-slate-500 text-sm hover:text-slate-700">← 돌아가기</button>
+    </div>
+
+    <p class="text-center text-sm text-slate-500 mt-6">계정이 없으신가요? <a href="SC-OB-01-signup.html" class="text-primary font-medium hover:underline">무료 체험 시작</a></p>
+
+    <!-- 테스트 패널 -->
+    <div class="mt-4 p-3 bg-white rounded-xl border border-slate-200 text-xs">
+      <p class="font-semibold text-slate-500 mb-2">🧪 상태 전환</p>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="document.getElementById('loginError').classList.toggle('hidden')" class="px-2 py-1 border border-slate-200 rounded hover:bg-red-50 text-slate-600">로그인 오류</button>
+        <button onclick="document.getElementById('lockError').classList.toggle('hidden')" class="px-2 py-1 border border-slate-200 rounded hover:bg-slate-100 text-slate-600">계정 잠금</button>
+        <button onclick="document.getElementById('sessionError').classList.toggle('hidden')" class="px-2 py-1 border border-slate-200 rounded hover:bg-amber-50 text-slate-600">세션 만료</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function doLogin() {
+      document.getElementById('loginForm').classList.add('hidden');
+      document.getElementById('mfaForm').classList.remove('hidden');
+    }
+    function doMFA() {
+      const code = document.getElementById('mfaCode').value;
+      if (code === '123456' || code.length === 6) {
+        location.href = 'SC-ADMIN-01-dashboard.html';
+      } else {
+        document.getElementById('mfaError').classList.remove('hidden');
+      }
+    }
+    function resendMFA() {
+      document.getElementById('mfaError').classList.add('hidden');
+      alert('인증 코드를 재발송했습니다.');
+    }
+    document.addEventListener('keydown', e => { if(e.key==='Enter') { if(!document.getElementById('loginForm').classList.contains('hidden')) doLogin(); else doMFA(); } });
+  </script>
+</body>
+</html>
